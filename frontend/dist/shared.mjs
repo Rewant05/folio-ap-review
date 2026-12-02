@@ -1,6 +1,5 @@
 import {initialOrders} from "./engine.mjs";
-// Replace this URL with your deployed Cloudflare Worker URL if enabling Shared Workspace.
-const api="https://folio-workspace-sync.workers.dev";
+const api = "https://folio-workspace-sync.folio-rewant.workers.dev";
 const storageKey="folio-team-key-v1";
 export const sharedKey=()=>sessionStorage.getItem(storageKey);
 const hex=buffer=>[...new Uint8Array(buffer)].map(n=>n.toString(16).padStart(2,"0")).join("");
