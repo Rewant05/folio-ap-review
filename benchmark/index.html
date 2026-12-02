@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folio benchmark</title>
+<style>body{max-width:58rem;margin:4rem auto;padding:0 1rem;color:#193a2e;background:#f8f7f1;font:1rem/1.55 system-ui}h1{font:2.5rem Georgia}button,input{font:inherit}button{padding:.55rem .9rem;background:#174f3c;color:white;border:0;border-radius:.3rem}button:disabled{opacity:.45}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<main><h1>Invoice benchmark</h1><label>Select the extracted dataset folder <input type="file" webkitdirectory multiple></label><p><button id="save" disabled>Download results (.json)</button></p><pre aria-live="polite"></pre></main>
+<script type="module" src="runner.mjs"></script>
+<script>
+const output=document.querySelector('pre'),save=document.querySelector('#save');
+let report;
+new MutationObserver(()=>{
+ report=null;
+ try{const value=JSON.parse(output.textContent);if(Array.isArray(value.rows)&&value.rows.length===value.total)report=value}catch{}
+ save.disabled=!report;
+}).observe(output,{childList:true,characterData:true,subtree:true});
+save.onclick=()=>{
+ if(!report)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='folio-benchmark-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+</script></html>

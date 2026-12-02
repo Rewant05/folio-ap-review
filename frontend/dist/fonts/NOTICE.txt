@@ -1,0 +1,2 @@
+Inter font. Copyright the Inter Project Authors (https://github.com/rsms/inter).
+Distributed under the SIL Open Font License, Version 1.1.

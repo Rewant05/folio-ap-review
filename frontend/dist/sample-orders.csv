@@ -1,0 +1,5 @@
+po_id,vendor,currency,approved_amount,already_committed
+PO-2201,Northline Studio,INR,85000,20000
+PO-2202,Orbis Supply Co,INR,100000,65000
+PO-2203,Northline Studio,INR,60000,10000
+PO-2204,Atlas Paperworks,INR,48000,0
