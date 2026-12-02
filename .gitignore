@@ -2,5 +2,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 debug.log
+.wrangler/
 workspace-sync/dist/
+frontend/dist.zip
 benchmark/folio-benchmark-*.json

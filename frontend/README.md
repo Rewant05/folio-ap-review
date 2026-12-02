@@ -6,8 +6,8 @@ Browser-based accounts payable invoice review application. Serve the contents of
 
 - **Static preview:** From `frontend/`, run `python -m http.server 8000 --directory dist` (or serve the repository root to also access `/benchmark/`).
 - **Netlify static hosting:** The root `netlify.toml` publishes `frontend/dist` and configures `Content-Type` headers for `.wasm` (`application/wasm`) and `.mjs` (`application/javascript`).
-- **Policy & workflow tests (Node 22+):** Run `node --test tests/decision.test.mjs tests/workflow.test.mjs` from `frontend/`.
-- **Full PDF regression suite:** `tests/documents.test.mjs` uses the bundled PDF.js and `@napi-rs/canvas`. With Node 22+ and `@napi-rs/canvas` installed, run `node --test tests/*.test.mjs` from `frontend/`. The PDFs in this suite are constructed examples, not a sample of production accuracy.
+- **Policy & workflow tests (Node 22+):** Always run from inside `frontend/` (`cd frontend`) so fixture paths resolve properly: `node --test tests/decision.test.mjs tests/workflow.test.mjs`.
+- **Full PDF regression suite:** `tests/documents.test.mjs` uses the bundled PDF.js and `@napi-rs/canvas` and expects `dist/samples/` and `tests/fixtures/` relative to `frontend/`. With Node 22+ and `@napi-rs/canvas` installed, run `cd frontend` followed by `node --test tests/*.test.mjs`. The PDFs in this suite are constructed examples, not a sample of production accuracy.
 
 ## Workflow
 
