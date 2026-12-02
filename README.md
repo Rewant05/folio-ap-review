@@ -50,7 +50,7 @@ By default, Folio runs in **Local workspace** mode using browser IndexedDB and r
 
 1. Create the R2 bucket referenced in [workspace-sync/wrangler.toml](workspace-sync/wrangler.toml):
    ```sh
-   npx wrangler r2 bucket create folio-workspace-bucket
+   npx wrangler r2 bucket create folio-workspace-sync
    ```
 2. Deploy the Worker from `workspace-sync/`:
    ```sh

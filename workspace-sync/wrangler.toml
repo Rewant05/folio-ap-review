@@ -4,4 +4,4 @@ compatibility_date = "2026-12-01"
 
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "folio-workspace-bucket"
+bucket_name = "folio-workspace-sync"
